@@ -1,0 +1,26 @@
+Готовое объединение Человек 1 + Человек 2.
+
+Твой Mac-фронтенд не был прислан в этой беседе заново; изменения собраны
+на основе предыдущей рабочей версии frontend, находящейся в этой сессии.
+
+БЕЗОПАСНАЯ УСТАНОВКА (из каталога veb_lab4):
+  cp -R frontend ../frontend_before_full_merge
+  unzip -o ~/Downloads/veb_lab4_frontend_merge_overlay.zip
+
+Для удаления устаревших (неиспользуемых) файлов можно выполнить:
+  rm -f frontend/src/components/FormField.svelte
+  rm -f frontend/src/components/StudentPagination.svelte
+  rm -f frontend/src/components/StudentToolbar.svelte
+  rm -f frontend/src/api/studentsApi.js
+  rm -f frontend/src/streams/studentSearch.js
+  rm -f frontend/src/validation/studentValidation.js
+
+После установки:
+  cd frontend
+  npm install
+  npm run build
+  cd ..
+  docker compose up --build -d
+
+Backend, .env, PostgreSQL data, корневой Docker Compose этот архив не изменяет.
+Ни в коем случае не запускай docker compose down -v.

@@ -1,0 +1,79 @@
+import { apiRequest } from '../api/apiClient.js';
+
+const STUDENTS_URL = '/students';
+
+// Убираем пустые значения из фильтров
+function cleanParams(params) {
+    const result = {};
+
+    for (const key in params) {
+        const value = params[key];
+
+        if (value !== '' && value !== null && value !== undefined) {
+            result[key] = value;
+        }
+    }
+
+    return result;
+}
+
+// Получение списка студентов
+// До двух фильтров используем GET, больше двух - QUERY
+export function getStudents(filters = {}, signal) {
+    const params = cleanParams(filters);
+
+    // Эти параметры не считаем фильтрами
+    const controlFields = ['sortBy', 'sortOrder', 'page', 'size'];
+
+    const filterCount = Object.keys(params)
+        .filter(key => !controlFields.includes(key)).length;
+
+    if (filterCount <= 2) {
+        const query = new URLSearchParams(params).toString();
+        const url = query ? `${STUDENTS_URL}?${query}` : STUDENTS_URL;
+
+        return apiRequest(url, { signal });
+    }
+
+    // При большом количестве фильтров отправляем JSON
+    return apiRequest(STUDENTS_URL, {
+        method: 'QUERY',
+        body: params,
+        signal
+    });
+}
+
+// Получение одного студента по ID
+export function getStudentById(id) {
+    return apiRequest(`${STUDENTS_URL}/${encodeURIComponent(id)}`);
+}
+
+// Добавление нового студента
+export function createStudent(student) {
+    return apiRequest(STUDENTS_URL, {
+        method: 'POST',
+        body: student
+    });
+}
+
+// Полное редактирование студента через PUT
+export function updateStudent(id, student) {
+    return apiRequest(`${STUDENTS_URL}/${encodeURIComponent(id)}`, {
+        method: 'PUT',
+        body: student
+    });
+}
+
+// Удаление студента
+export function deleteStudent(id) {
+    return apiRequest(`${STUDENTS_URL}/${encodeURIComponent(id)}`, {
+        method: 'DELETE'
+    });
+}
+// Частичное редактирование студента через PATCH
+export function patchStudent(id, changes) {
+    return apiRequest(`${STUDENTS_URL}/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        body: changes
+    });
+}
