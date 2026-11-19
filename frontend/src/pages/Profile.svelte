@@ -1,4 +1,4 @@
-//Страница профиля
+<!-- Страница профиля -->
 <script>
     import { auth } from '../auth/auth.svelte.js';
 </script>

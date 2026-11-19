@@ -1,28 +1,27 @@
 // Глобальное состояние авторизации
 export const auth = $state({
-    accessToken: sessionStorage.getItem('accessToken'),
-    refreshToken: sessionStorage.getItem('refreshToken'),
-    username: sessionStorage.getItem('username'),
-    role: sessionStorage.getItem('role')
+    isAuthenticated: false,
+    initialized: false,
+    username: null,
+    role: null
 });
 
 // Сохранение данных после входа
 export function saveSession(data) {
-    if (!data?.accessToken || !data?.refreshToken) {
-        throw new Error('Сервер не вернул токены авторизации');
+    if (!data?.username || !data?.role) {
+        throw new Error('Сервер не вернул данные пользователя');
     }
 
-    for (const key of ['accessToken', 'refreshToken', 'username', 'role']) {
-        auth[key] = data[key] ?? null;
-        if (auth[key]) sessionStorage.setItem(key, auth[key]);
-        else sessionStorage.removeItem(key);
-    }
+    auth.isAuthenticated = true;
+    auth.initialized = true;
+    auth.username = data.username;
+    auth.role = data.role;
 }
 
 // Выход из системы
 export function clearSession() {
-    for (const key of ['accessToken', 'refreshToken', 'username', 'role']) {
-        auth[key] = null;
-        sessionStorage.removeItem(key);
-    }
+    auth.isAuthenticated = false;
+    auth.initialized = true;
+    auth.username = null;
+    auth.role = null;
 }

@@ -1,4 +1,4 @@
-//Отвечает за интерфейс входа и действия пользователя
+<!-- Отвечает за интерфейс входа и действия пользователя -->
 <script>
     import { loginUser } from '../api/authApi.js';
     import { saveSession } from '../auth/auth.svelte.js';

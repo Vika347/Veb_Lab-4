@@ -13,3 +13,17 @@ export function loginUser(username, password) {
         method: 'POST', body: { username, password }
     }, false);
 }
+
+// Обновление сессии
+export function refreshSession() {
+    return apiRequest('/auth/refresh', {
+        method: 'POST'
+    }, false);
+}
+
+// Выход из системы
+export function logoutUser() {
+    return apiRequest('/auth/logout', {
+        method: 'POST'
+    }, false);
+}

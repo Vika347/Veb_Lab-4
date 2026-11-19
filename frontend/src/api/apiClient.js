@@ -1,4 +1,4 @@
-import { auth, saveSession, clearSession } from '../auth/auth.svelte.js';
+import { saveSession, clearSession } from '../auth/auth.svelte.js';
 
 const BASE = '/student-management/api';
 let refreshPromise = null;
@@ -31,15 +31,15 @@ async function readResponse(response) {
 }
 
 // HTTP-запрос: JSON и при необходимости JWT
-async function send(path, { method = 'GET', body, signal } = {}, token = null) {
+async function send(path, { method = 'GET', body, signal } = {}) {
     const headers = { Accept: 'application/json' };
     if (body !== undefined) headers['Content-Type'] = 'application/json';
-    if (token) headers.Authorization = `Bearer ${token}`;
 
     let response;
     try {
         response = await fetch(BASE + path, {
             method, headers, signal,
+            credentials: 'same-origin',
             body: body === undefined ? undefined : JSON.stringify(body)
         });
     } catch (error) {
@@ -51,17 +51,15 @@ async function send(path, { method = 'GET', body, signal } = {}, token = null) {
 
 // Получение нового access-токена по refresh-токену
 async function renewToken() {
-    if (!auth.refreshToken) throw new Error('Сессия закончилась. Войдите снова');
-
     if (!refreshPromise) {
         refreshPromise = (async () => {
             try {
                 const response = await send('/auth/refresh', {
-                    method: 'POST', body: { refreshToken: auth.refreshToken }
+                    method: 'POST'
                 });
                 const data = await readResponse(response);
                 saveSession(data);
-                return data.accessToken;
+                return data;
             } catch (error) {
                 if ([400, 401, 403].includes(error.status)) clearSession();
                 throw error;
@@ -73,17 +71,14 @@ async function renewToken() {
 
 // Запрос к API с автоматическим обновлением access-токена
 export async function apiRequest(path, options = {}, requireAuth = true) {
-    let token = requireAuth ? auth.accessToken : null;
-    let response = await send(path, options, token);
+    let response = await send(path, options);
 
     if (requireAuth && response.status === 401) {
-        if (!auth.refreshToken) {
-            clearSession();
-            return readResponse(response);
-        }
-        token = await renewToken();
-        response = await send(path, options, token);
+        await renewToken();
+        response = await send(path, options);
+
         if (response.status === 401) clearSession();
     }
+
     return readResponse(response);
 }

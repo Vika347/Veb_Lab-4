@@ -1,0 +1,269 @@
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: 16px;
+    border: 1px solid #c7b198;
+    background: #f0ece2;
+    -webkit-overflow-scrolling: touch;
+}
+
+.student-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    min-width: 680px;
+}
+
+.student-table th {
+    background: #dfd3c3;
+    text-align: left;
+    padding: 0.8rem;
+    font-weight: 600;
+    color: #596e79;
+    border-bottom: 2px solid #c7b198;
+    user-select: none;
+}
+
+.student-table td {
+    padding: 0.7rem 0.8rem;
+    border-bottom: 1px solid #dfd3c3;
+    vertical-align: middle;
+    color: #596e79;
+}
+
+
+.student-table tbody tr:hover {
+    background: #dfd3c3;
+}
+
+.student-table .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem 0;
+    color: #596e79;
+    font-size: 1.1rem;
+    background: #dfd3c3;
+    border-radius: 16px;
+    margin-top: 1rem;
+}
+
+/* ФИЛЬТРЫ */
+
+.filters {
+    background: #dfd3c3;
+    border: 1px solid #c7b198;
+    border-radius: 16px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.filters__row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.8rem;
+}
+
+/* Скрытый ряд — раскрывается кнопкой */
+.filters__row--advanced[hidden] { display: none; }
+
+.filters__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.filters__field label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #596e79;
+    letter-spacing: 0.02em;
+}
+
+.filters__field input,
+.filters__field select {
+    width: 100%;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid #c7b198;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    background: #f0ece2;
+    color: #596e79;
+    font-family: inherit;
+    transition: border 0.2s, box-shadow 0.2s;
+    min-width: 0;
+}
+
+.filters__field input:focus,
+.filters__field select:focus {
+    outline: none;
+    border-color: #596e79;
+    box-shadow: 0 0 0 3px rgba(199, 177, 152, 0.4);
+}
+
+.filters__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+.filters__summary {
+    font-size: 0.9rem;
+    color: #596e79;
+    font-style: italic;
+}
+
+/* Индикатор загрузки */
+.loading {
+    text-align: center;
+    padding: 1rem;
+    color: #596e79;
+    font-style: italic;
+}
+
+
+@media (max-width: 700px) {
+    .filters__actions { justify-content: center; }
+    .filters__actions .btn { flex: 1 1 auto; }
+}
+@media (max-width: 480px)  {
+.student-table { font-size: 0.8rem; min-width: 500px; }
+}
+
+.students-toolbar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: #dfd3c3;
+    border: 1px solid #c7b198;
+    border-radius: 16px;
+}
+
+/* Таблица помещается по ширине окна без горизонтальной прокрутки */
+.table-wrapper { overflow-x: visible; }
+
+.student-table { min-width: 0; table-layout: fixed; }
+
+.student-table th, .student-table td {
+    padding: 0.5rem 0.35rem;
+    font-size: 0.82rem;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.student-table th:nth-child(1) { width: 4%; }
+
+.student-table th:nth-child(2) { width: 18%; }
+
+.student-table th:nth-child(8) { width: 16%; }
+
+.student-table .actions { flex-direction: column; align-items: flex-start; }
+
+.student-table .actions .btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+
+@media (max-width: 1100px)  {
+.student-table, .student-table tbody { display: block; width: 100%; }
+}
+
+@media (max-width: 1100px)  {
+.student-table thead { display: none; }
+}
+
+@media (max-width: 1100px)  {
+.student-table tr {
+        display: block;
+        margin-bottom: 1rem;
+        padding: 0.8rem;
+        background: #faf7f0;
+        border: 1px solid #c7b198;
+        border-radius: 12px;
+    }
+}
+
+@media (max-width: 1100px)  {
+.student-table td {
+        display: grid;
+        grid-template-columns: minmax(90px, 38%) minmax(0, 1fr);
+        gap: 0.5rem;
+        width: 100%;
+        padding: 0.5rem;
+        border-bottom: 1px solid #dfd3c3;
+    }
+}
+
+@media (max-width: 1100px)  {
+.student-table td:last-child { border-bottom: 0; }
+}
+
+@media (max-width: 1100px)  {
+.student-table td::before { font-weight: 600; }
+}
+
+@media (max-width: 1100px)  {
+.student-table td:nth-child(1)::before { content: "ID"; }
+}
+
+@media (max-width: 1100px)  {
+.student-table td:nth-child(2)::before { content: "ФИО"; }
+}
+
+@media (max-width: 1100px)  {
+.student-table td:nth-child(3)::before { content: "Группа"; }
+}
+
+@media (max-width: 1100px)  {
+.student-table td:nth-child(4)::before { content: "Номер ИСУ"; }
+}
+
+@media (max-width: 1100px)  {
+.student-table td:nth-child(5)::before { content: "Общежитие"; }
+}
+
+@media (max-width: 1100px)  {
+.student-table td:nth-child(6)::before { content: "Комната"; }
+}
+
+@media (max-width: 1100px)  {
+.student-table td:nth-child(7)::before { content: "Иностранец"; }
+}
+
+@media (max-width: 1100px)  {
+.student-table td:nth-child(8)::before { content: "Действия"; }
+}
+
+@media (max-width: 1100px)  {
+.student-table .actions { flex-direction: row; }
+}
+
+@media (max-width: 700px)  {
+.students-toolbar { grid-template-columns: 1fr; }
+}
+
+/* Сообщения об ошибках из компонентов студентов */
+.error-message {
+    color: #a55f4a;
+    margin: 0.8rem 0;
+    font-weight: 500;
+}
+
+/* Поля формы студентов подсвечиваем по результату JS-валидации, а не :valid/:invalid браузера */
+#student-form .form-group input:not([type="checkbox"]):not([aria-invalid="true"]),
+#student-form .form-group textarea:not([aria-invalid="true"]) {
+    border-color: #c7b198;
+    background: #f0ece2;
+}
+
+#student-form .form-group input:not([type="checkbox"]):focus:not([aria-invalid="true"]),
+#student-form .form-group textarea:focus:not([aria-invalid="true"]) {
+    border-color: #596e79;
+    background: #faf7f0;
+}
