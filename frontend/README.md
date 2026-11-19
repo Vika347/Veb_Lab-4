@@ -3,29 +3,6 @@
 В этой версии используются файлы напарницы для всех операций со студентами и ранее
 подготовленная инфраструктура для авторизации, JWT, маршрутов и Docker.
 
-## Части команды
-
-**Человек 1 — студенты**
-
-- `src/pages/Students.svelte`, `src/pages/StudentDetails.svelte`
-- `src/components/StudentTable.svelte`, `StudentFilters.svelte`, `StudentForm.svelte`,
-  `Pagination.svelte`, `LoadingSpinner.svelte`
-- `src/services/studentsApi.js` (из `studentApi.js`, имя исправлено)
-- `src/rxjs/studentSearch.js` (из `studentSerch.js`, имя исправлено)
-- `src/utils/validation.js`
-
-Оставлены оригинальные комментарии напарницы. Сохранены GET/QUERY, POST, PUT,
-DELETE; дополнительно добавлена экспортируемая функция PATCH. Поиск работает
-через RxJS: `debounceTime(400)` + `switchMap`.
-
-**Человек 2 — авторизация и запуск**
-
-- `src/pages/Login.svelte`, `Register.svelte`, `Profile.svelte`
-- `src/auth/auth.svelte.js` — глобальное состояние через Runes
-- `src/api/apiClient.js`, `authApi.js` — JWT, автоматическое обновление access-токена
-- `src/App.svelte` — маршруты `/students`, `/students/new`, `/students/:id`,
-  `/students/:id/edit`, `/login`, `/register`, `/profile`; ограничения ADMIN/USER
-- `src/app.css`, Vite, Nginx и общий Docker Compose (последние два остаются в корне проекта)
 
 ## Запуск локально
 

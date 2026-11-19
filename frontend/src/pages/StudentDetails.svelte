@@ -2,6 +2,7 @@
     import { onMount } from 'svelte';
 
     import { getStudentById } from '../services/studentsApi.js';
+    import { onStudentsChanged } from '../services/studentsSync.js';
     import LoadingSpinner from '../components/LoadingSpinner.svelte';
 
     // ID студента из адреса страницы
@@ -39,6 +40,7 @@
 
     onMount(() => {
         loadStudent();
+        return onStudentsChanged(loadStudent);
     });
 </script>
 

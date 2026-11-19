@@ -8,6 +8,7 @@
 
     import { getStudents, deleteStudent } from '../services/studentsApi.js';
     import { createStudentSearch } from '../rxjs/studentSearch.js';
+    import { onStudentsChanged } from '../services/studentsSync.js';
 
     // Роль пользователя передаёт App.svelte
     export let isAdmin = false;
@@ -164,8 +165,11 @@
         // Первая загрузка студентов
         loadStudents();
 
+        const stopListening = onStudentsChanged(loadStudents);
+
         // При закрытии страницы удаляем подписку
         return () => {
+            stopListening();
             studentSearch.destroy();
         };
     });

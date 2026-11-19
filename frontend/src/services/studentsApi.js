@@ -1,4 +1,5 @@
 import { apiRequest } from '../api/apiClient.js';
+import { notifyStudentsChanged } from './studentsSync.js';
 
 const STUDENTS_URL = '/students';
 
@@ -49,31 +50,39 @@ export function getStudentById(id) {
 }
 
 // Добавление нового студента
-export function createStudent(student) {
-    return apiRequest(STUDENTS_URL, {
+export async function createStudent(student) {
+    const result = await apiRequest(STUDENTS_URL, {
         method: 'POST',
         body: student
     });
+    notifyStudentsChanged();
+    return result;
 }
 
 // Полное редактирование студента через PUT
-export function updateStudent(id, student) {
-    return apiRequest(`${STUDENTS_URL}/${encodeURIComponent(id)}`, {
+export async function updateStudent(id, student) {
+    const result = await apiRequest(`${STUDENTS_URL}/${encodeURIComponent(id)}`, {
         method: 'PUT',
         body: student
     });
+    notifyStudentsChanged();
+    return result;
 }
 
 // Удаление студента
-export function deleteStudent(id) {
-    return apiRequest(`${STUDENTS_URL}/${encodeURIComponent(id)}`, {
+export async function deleteStudent(id) {
+    const result = await apiRequest(`${STUDENTS_URL}/${encodeURIComponent(id)}`, {
         method: 'DELETE'
     });
+    notifyStudentsChanged();
+    return result;
 }
 // Частичное редактирование студента через PATCH
-export function patchStudent(id, changes) {
-    return apiRequest(`${STUDENTS_URL}/${encodeURIComponent(id)}`, {
+export async function patchStudent(id, changes) {
+    const result = await apiRequest(`${STUDENTS_URL}/${encodeURIComponent(id)}`, {
         method: 'PATCH',
         body: changes
     });
+    notifyStudentsChanged();
+    return result;
 }
