@@ -1,5 +1,4 @@
 import { apiRequest } from '../api/apiClient.js';
-import { notifyStudentsChanged } from './studentsSync.js';
 
 const STUDENTS_URL = '/students';
 
@@ -55,7 +54,7 @@ export async function createStudent(student) {
         method: 'POST',
         body: student
     });
-    notifyStudentsChanged();
+
     return result;
 }
 
@@ -65,7 +64,7 @@ export async function updateStudent(id, student) {
         method: 'PUT',
         body: student
     });
-    notifyStudentsChanged();
+
     return result;
 }
 
@@ -74,15 +73,16 @@ export async function deleteStudent(id) {
     const result = await apiRequest(`${STUDENTS_URL}/${encodeURIComponent(id)}`, {
         method: 'DELETE'
     });
-    notifyStudentsChanged();
+
     return result;
 }
+
 // Частичное редактирование студента через PATCH
 export async function patchStudent(id, changes) {
     const result = await apiRequest(`${STUDENTS_URL}/${encodeURIComponent(id)}`, {
         method: 'PATCH',
         body: changes
     });
-    notifyStudentsChanged();
+
     return result;
 }

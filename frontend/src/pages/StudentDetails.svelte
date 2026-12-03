@@ -1,8 +1,9 @@
+
 <script>
     import { onMount } from 'svelte';
+    import { interval } from 'rxjs';
 
     import { getStudentById } from '../services/studentsApi.js';
-    import { onStudentsChanged } from '../services/studentsSync.js';
     import LoadingSpinner from '../components/LoadingSpinner.svelte';
 
     // ID студента из адреса страницы
@@ -16,31 +17,61 @@
     let loading = true;
     let error = '';
 
+    // Интервал автоматического обновления данных
+    const POLLING_INTERVAL = 5000;
+
+    // Флаг, предотвращающий одновременные запросы
+    let requestInProgress = false;
+
     // Получаем студента из backend
-    async function loadStudent() {
-        loading = true;
-        error = '';
+    async function loadStudent(showLoading = true) {
+        if (requestInProgress) return;
+
+        requestInProgress = true;
+
+        if (showLoading) {
+            loading = true;
+        }
 
         try {
-            student = await getStudentById(studentId);
+            const updatedStudent = await getStudentById(studentId);
 
-            if (!student) {
-                error = 'Студент не найден';
-            }
+            student = updatedStudent;
+            error = student ? '' : 'Студент не найден';
 
         } catch (err) {
-            error = err.status === 404
-                ? 'Студент не найден'
-                : err.message || 'Не удалось загрузить студента';
+            if (err.status === 404) {
+                student = null;
+                error = 'Студент не найден';
+            } else if (showLoading || !student) {
+                error = err.message || 'Не удалось загрузить студента';
+            }
 
         } finally {
-            loading = false;
+            if (showLoading) {
+                loading = false;
+            }
+
+            requestInProgress = false;
         }
     }
 
+    // При открытии страницы подключаем polling через RxJS
     onMount(() => {
+        // Первая загрузка студента
         loadStudent();
-        return onStudentsChanged(loadStudent);
+
+        // Автоматическое обновление данных каждые 5 секунд
+        const pollingSubscription = interval(POLLING_INTERVAL)
+            .subscribe(() => {
+                // Фоновое обновление без индикатора загрузки
+                loadStudent(false);
+            });
+
+        // При закрытии страницы удаляем подписку
+        return () => {
+            pollingSubscription.unsubscribe();
+        };
     });
 </script>
 

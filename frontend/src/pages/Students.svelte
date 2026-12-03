@@ -1,5 +1,6 @@
 <script>
     import { onMount } from 'svelte';
+    import { interval } from 'rxjs';
 
     import StudentTable from '../components/StudentTable.svelte';
     import StudentFilters from '../components/StudentFilters.svelte';
@@ -8,7 +9,6 @@
 
     import { getStudents, deleteStudent } from '../services/studentsApi.js';
     import { createStudentSearch } from '../rxjs/studentSearch.js';
-    import { onStudentsChanged } from '../services/studentsSync.js';
 
     // Роль пользователя передаёт App.svelte
     export let isAdmin = false;
@@ -40,6 +40,9 @@
     // Экземпляр реактивного поиска
     let studentSearch;
 
+    // Observable, периодически генерирующий значения
+    const POLLING_INTERVAL = 5000;
+
     // Формируем параметры запроса
     function getParams() {
         return {
@@ -50,8 +53,11 @@
     }
 
     // Обновляем список через RxJS
-    function loadStudents() {
-        loading = true;
+    function loadStudents(showLoading = true) {
+        if (showLoading) {
+            loading = true;
+        }
+
         error = '';
 
         studentSearch.search(getParams());
@@ -165,11 +171,19 @@
         // Первая загрузка студентов
         loadStudents();
 
-        const stopListening = onStudentsChanged(loadStudents);
+        // Подписка на поток
+        const pollingSubscription = interval(POLLING_INTERVAL)
+            .subscribe(() => {
+                // Не обновляем список во время удаления
+                if (!deleting) {
+                    // Фоновое обновление без индикатора загрузки
+                    loadStudents(false);
+                }
+            });
 
         // При закрытии страницы удаляем подписку
         return () => {
-            stopListening();
+            pollingSubscription.unsubscribe();
             studentSearch.destroy();
         };
     });
@@ -244,3 +258,4 @@
         />
     {/if}
 {/if}
+
