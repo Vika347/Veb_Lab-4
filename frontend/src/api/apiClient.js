@@ -1,3 +1,4 @@
+//общий HTTP-клиент frontend, через который выполняются запросы к Java backend.
 import { saveSession, clearSession } from '../auth/auth.svelte.js';
 
 const BASE = '/student-management/api';

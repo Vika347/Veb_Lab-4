@@ -15,7 +15,7 @@
         window.history.pushState({}, '', path);
         currentPath = path;
     }
-
+    //для защиты маршрутов(заменяет текущую)
     function replaceTo(path) {
         window.history.replaceState({}, '', path);
         currentPath = path;

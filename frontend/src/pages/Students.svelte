@@ -52,13 +52,13 @@
         };
     }
 
-    // Обновляем список через RxJS
+    // Инициирует загрузку списка студентов через реактивный поток RxJS
     function loadStudents(showLoading = true) {
         if (showLoading) {
             loading = true;
         }
 
-        error = '';
+        error = ''; //очистка предыдущей ошибки
 
         studentSearch.search(getParams());
     }
@@ -163,7 +163,7 @@
             deleting = false;
         }
     }
-
+<!-- POLLING -->
     // При открытии страницы подключаем RxJS
     onMount(() => {
         studentSearch = createStudentSearch(handleResult);
