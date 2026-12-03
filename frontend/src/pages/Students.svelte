@@ -163,7 +163,7 @@
             deleting = false;
         }
     }
-<!-- POLLING -->
+// POLLING
     // При открытии страницы подключаем RxJS
     onMount(() => {
         studentSearch = createStudentSearch(handleResult);
